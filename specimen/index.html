@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-Hans" data-theme="light" data-face="Text" data-page="sample">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; font-src 'self' file: data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Formicand Fonts · 字体样张</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23f54d19'/%3E%3Cg fill='white'%3E%3Ccircle cx='10' cy='11' r='3'/%3E%3Ccircle cx='14' cy='15' r='3'/%3E%3Ccircle cx='20' cy='21' r='5'/%3E%3C/g%3E%3C/svg%3E">
+<style>/*FACES*/</style>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<svg class="sprites" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="reset" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 .6 6M4 4v6h6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M19.8 14.6a8.6 8.6 0 0 1-10.4-10.4 8.6 8.6 0 1 0 10.4 10.4Z"/></symbol>
+<symbol id="edit" viewBox="0 0 24 24"><path d="m4 16-1 5 5-1L21 7l-4-4ZM14 6l4 4"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+</svg>
+<header>
+ <div class="shell mast">
+  <a href="#sample" class="brand">
+   <svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
+    <circle cx="20" cy="20" r="20" fill="var(--orange)"/>
+    <g fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round"><path d="m19 20-6-7 12-4M19 20l-8 6h12M13 13l-3 1"/></g>
+    <g fill="white"><circle cx="13" cy="13" r="2.7"/><circle cx="18.3" cy="19" r="3.9"/><circle cx="25.1" cy="25.8" r="5.65"/><circle cx="25" cy="9" r="1.6"/><circle cx="11" cy="26" r="1.6"/></g>
+   </svg>
+   Formicand Fonts
+  </a>
+  <nav aria-label="样张视图"><a href="#sample">字体样张</a><a href="#chat">对话排版</a><a href="#mono">等宽校样</a><a href="#scripts">多语言</a></nav>
+  <div class="top-end"><button id="theme" class="round" aria-label="切换深浅主题" title="切换深浅主题"><svg class="icon"><use href="#moon"/></svg></button><button class="info" id="about">v/*VERSION*/ <span>↗</span></button></div>
+ </div>
+</header>
+<main class="shell">
+ <div class="toolbar">
+  <div class="faces" aria-label="字体家族" role="group">
+    <button data-face="Sans"><kbd>A</kbd>Sans<span>界面</span></button>
+    <button data-face="Text" aria-pressed="true"><kbd>B</kbd>Text<span>正文</span></button>
+    <button data-face="Mono"><kbd>C</kbd>Mono<span>等宽</span></button>
+  </div>
+  <div class="tools">
+   <label class="slider">字号<input id="size" type="range" min="12" max="36" value="18"><output for="size">18 px</output></label>
+   <label class="slider">行高<input id="line" type="range" min="1.3" max="2.2" step=".05" value="1.75"><output for="line">1.75</output></label>
+   <label class="weight"><select id="weight" aria-label="字重"><option value="400">常规 400</option><option value="600">半粗 600</option></select></label>
+   <button id="refresh" class="round" title="还原排版参数" aria-label="还原排版参数"><svg class="icon"><use href="#reset"/></svg></button>
+  </div>
+ </div>
+ <section id="sample" class="pane">
+  <div class="spread">
+   <div class="headline">
+    <div class="caption"><span class="dash"></span><span id="optical">TEXT</span><span class="slash">/</span><span id="weight-en">REGULAR</span></div>
+    <h1><span>一目了然</span><em>。</em></h1>
+    <p class="face-name">Formicand <span id="family">Text</span></p>
+   </div>
+   <div class="workbench">
+     <div class="caption upper"><span id="uni">U+0032</span><button id="outline" aria-pressed="true">轮廓</button></div>
+     <div class="stage"><svg id="drawing" viewBox="0 0 440 322" role="img" aria-label="字形轮廓"></svg></div>
+     <div class="workspace-foot"><button aria-label="上一个字形" id="prev" class="round"><svg class="icon reverse"><use href="#arrow"/></svg></button><output class="measure" id="width"></output><button aria-label="下一个字形" id="next" class="round"><svg class="icon"><use href="#arrow"/></svg></button></div>
+   </div>
+  </div>
+  <div id="glyphs" role="group" aria-label="选择字形"></div>
+  <div class="writing">
+   <div class="subhead"><label for="input">自由试字</label><div class="inline-tools"><span id="input-hint" role="status"></span><label class="weight"><select id="input-region" aria-label="试字地区"><option value="SC">简体中文</option><option value="TC">繁體 · 台灣</option><option value="HK">繁體 · 香港</option><option value="JP">日本語</option><option value="KR">한국어</option></select></label><button data-action="reset-text" class="text-button"><svg class="icon"><use href="#reset"/></svg>还原</button></div></div>
+   <textarea id="input" rows="3" dir="auto" class="proof" spellcheck="false">清晨 7:20，第一班列车沿江向西。窗外的城市渐渐醒来。
+A quiet morning in Shanghai.  0123456789  /  0O  1lI  2Z  5S</textarea>
+  </div>
+ </section>
+ <section id="chat" class="pane" hidden>
+  <div class="section-title">
+   <div><div class="caption"><span class="dash"></span>READING PROOF</div><h1>对话排版</h1></div>
+   <div class="toggles"><label class="switch"><input type="checkbox" id="plain" checked><span></span>说明用正文</label><label class="switch"><input type="checkbox" id="split"><span></span>与原版并排</label></div>
+  </div>
+  <div class="pair">
+   <div id="before" hidden><div class="subhead">原版字体栈 <small>系统中文 · Inter · 15 px</small></div></div>
+   <div id="after"><div class="subhead"><span class="current-name">Formicand Text</span><small class="current-size"></small></div></div>
+  </div>
+ </section>
+ <section id="mono" class="pane" hidden>
+  <div class="section-title"><div><div class="caption"><span class="dash"></span>SPACING PROOF</div><h1>六格对齐</h1></div><div id="width-badge" class="reading" aria-live="polite"></div></div>
+  <div class="calibrator">
+    <div class="ruler"></div>
+    <div class="lines" aria-label="六格对照"></div>
+  </div>
+  <div class="twoup">
+   <div>
+    <div class="subhead">中英文混排 <small class="current-size"></small></div>
+    <pre class="proof demo-code" dir="ltr"><span class="comment">// 任务队列  /  queue</span>
+<span class="token">ID    ROLE    状态    TIME</span>
+0184  Main    完成    0.42s
+0185  Queen   等待    1.28s
+0186  Code    完成    0.15s</pre>
+   </div>
+   <div>
+    <div class="subhead">数字对齐 <label class="switch"><input type="checkbox" id="digits" checked><span></span>表格数字</label></div>
+    <div class="figures proof">11,111.11<br>00,000.00<br>23,456.78<br>98,765.43<br>01,234.56</div>
+   </div>
+  </div>
+ </section>
+ <section id="scripts" class="pane" hidden>
+  <div class="section-title"><div><div class="caption"><span class="dash"></span>LANGUAGE PROOF</div><h1>同字不同形</h1></div>
+    <div class="toggles" id="lang-filter" role="group" aria-label="按语言优先级筛选"><button data-tier="all" aria-pressed="true">全部</button><button data-tier="S">S</button><button data-tier="A">A</button><button data-tier="B">B</button></div>
+  </div>
+  <div class="region-spec" id="variants"></div>
+  <div id="world"></div>
+ </section>
+</main>
+<footer class="shell"><span>Formicand Fonts</span><span>SIL Open Font License 1.1</span><button class="text-button" id="licenses">来源与许可 ↗</button></footer>
+<dialog id="details" aria-labelledby="dlg-title"><form method="dialog">
+ <div class="subhead"><h2 id="dlg-title">Formicand Fonts</h2><button class="round" aria-label="关闭">×</button></div>
+ <p>/*VERSION*/ · 离线试字版</p>
+ <p>界面、长文和代码分别使用 Sans、Text、Mono。桌面字体按地区独立安装。SC 对应简体，TC 对应台湾繁体，HK 对应香港繁体，JP 与 KR 分别对应日本和韩国。</p>
+ <p>对话页的原版参考沿用 Inter 与系统字体组合。不同系统的实际字形会有差异。多语言页的 S、A、B 代表设计优先级。B 级使用独立的 Noto 扩展，超出范围的字符由系统补充。</p>
+ <p>字库基于 Inter、Iosevka Fixed 及 Noto Sans 等开源字体定制。核心和扩展字库均随样张离线提供。页面不会上传试字内容。</p>
+ <div id="credits"></div>
+</form></dialog>
+<template id="conversation"><article class="reply">
+ <ul><li><strong>城市字段</strong>　记录 id=1080 缺少 <code>city_code</code>。</li><li>手机号、申请人和经纬度在源数据中为空，已保留原值。</li></ul>
+ <h2>两件需要确认的事</h2>
+ <ol><li><strong>「渠道简称」保留原值。</strong>例如 <code>江南一店</code> 和 <code>城西体验店</code> 仍按原来的名称显示。</li>
+ <li><strong>复核缺失数据。</strong>本次共处理 1,335 行，剩余 258 行缺少区县，1 行缺少城市。明细已写入 <code>report/check_0184.csv</code>。</li></ol>
+ <div class="block"><div class="blocktop">text <button data-copy>复制</button></div><pre class="summary">改了什么　补齐区域名称和门店简称，保留原始编号。
+验证结果　省份 1,286 → 0，城市 1,286 → 1，区县 1,271 → 258。
+下一步　　逐项核实缺失值，避免用默认值覆盖未知信息。</pre></div>
+ <div class="block"><div class="blocktop">sql <button data-copy>复制</button></div><pre dir="ltr"><span class="token">SELECT</span> id, city_code, name
+<span class="token">FROM</span>   demo_stores
+<span class="token">WHERE</span>  city_code <span class="token">IS NULL</span>;</pre></div>
+</article></template>
+<script>const specimenData = /*DATA*/;</script>
+<script>/*APP*/</script>
+</body>
+</html>

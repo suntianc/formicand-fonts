@@ -1,0 +1,22 @@
+[
+ ["S","简体中文","zh-Hans","SC","清晨 7:20，第一班列车从上海出发，沿江向西。"],
+ ["S","繁體中文（台灣）","zh-Hant-TW","TC","早上 7:20，列車從臺北出發，沿著海岸線前進。"],
+ ["S","繁體中文（香港）","zh-Hant-HK","HK","早上 7:20，列車駛過九龍，遠處是維多利亞港。"],
+ ["S","English","en","Latin","At 7:20 the first train slips out of the city and follows the river."],
+ ["A","日本語","ja","JP","午前7時20分、始発列車は川沿いをゆっくり走る。"],
+ ["A","한국어","ko","KR","아침 7시 20분, 첫 기차가 강을 따라 천천히 달린다."],
+ ["A","Français","fr","Latin","À 7 h 20, le premier train quitte la ville et longe le fleuve."],
+ ["A","Deutsch","de","Latin","Der erste Zug verlässt um 7:20 Uhr die Stadt."],
+ ["A","Español","es","Latin","A las 7:20, el primer tren recorre la orilla del río."],
+ ["A","Português","pt","Latin","Às 7h20, o primeiro trem segue pela margem do rio."],
+ ["A","Italiano","it","Latin","Alle 7:20 il primo treno costeggia il fiume."],
+ ["A","Tiếng Việt","vi","Latin","Lúc 7 giờ 20, chuyến tàu đầu tiên chạy dọc bờ sông."],
+ ["A","Ελληνικά","el","Latin","Στις 7:20 το πρώτο τρένο περνά δίπλα στο ποτάμι."],
+ ["A","Русский","ru","Latin","В 7:20 первый поезд едет вдоль реки."],
+ ["A","Українська","uk","Latin","О 7:20 перший потяг їде вздовж річки."],
+ ["B","العربية","ar","Arabic","ينطلق أول قطار في الساعة السابعة وعشرين دقيقة صباحًا."],
+ ["B","עברית","he","Hebrew","הרכבת הראשונה נוסעת לאורך הנהר בשעה 7:20 בבוקר."],
+ ["B","ไทย","th","Thai","รถไฟขบวนแรกวิ่งเลียบแม่น้ำเวลา 7:20 น."],
+ ["B","हिन्दी","hi","Devanagari","सुबह 7:20 पर पहली ट्रेन नदी के किनारे चलती है।"],
+ ["B","বাংলা","bn","Bengali","সকাল ৭টা ২০ মিনিটে প্রথম ট্রেন নদীর পাশ দিয়ে চলে।"]
+]

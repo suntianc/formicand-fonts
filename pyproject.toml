@@ -1,0 +1,23 @@
+[project]
+name = "formicand-fonts"
+version = "0.1.1"
+description = "Offline type specimens and reproducible Formicand font builds"
+license = "MIT"
+requires-python = ">=3.11,<3.15"
+dependencies = [
+    "fonttools[woff]==4.62.1",
+    "brotli==1.2.0",
+    "ttfautohint-py==0.6.1",
+    "uharfbuzz==0.57.0",
+    "freetype-py==2.5.1",
+]
+
+[dependency-groups]
+dev = ["ruff==0.17.7"]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

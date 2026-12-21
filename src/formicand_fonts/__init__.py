@@ -10,6 +10,6 @@ WEST = ("Sans", "Text", "Mono")
 CJK = ("SC", "TC", "HK", "JP", "KR")
 EXTRA = ("Arabic", "Hebrew", "Thai", "Devanagari", "Bengali")
 STYLES = {400: "Regular", 600: "SemiBold"}
-VERSION = "0.1.1"
+VERSION = "0.1.2"
 # Fixed epoch for sfnt head (seconds since 1904-01-01).
 STAMP = 3_880_000_000

@@ -6,7 +6,7 @@ from pathlib import Path
 from fontTools import subset
 from fontTools.ttLib import TTFont, newTable
 
-from . import ROOT, STAMP, STYLES, VERSION
+from . import ROOT, STAMP, STYLES, VERSION, WEST
 
 
 def subset_font(font, unicodes, *, features=None):
@@ -41,6 +41,10 @@ def save(font, dest: Path):
     font.save(dest)
 
 
+def western_sources(face):
+    return ["Iosevka"] if face == "Mono" else ["Inter", "NotoSansSC"]
+
+
 def metadata(f, family, weight, sources):
     """Assign family, unique PostScript name and typographic style on Windows and macOS."""
     desc = "Formicand " + family
@@ -57,10 +61,11 @@ def metadata(f, family, weight, sources):
     if "Inter" in sources:
         rights.append("Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)")
     rights.append("Formicand Fonts contributors. Modified outlines and metrics.")
-    # Only the rebuilt Mono faces need new cache identities.
-    version, revision = (VERSION, 0.101) if family.split()[0] == "Mono" else ("0.1.0", 0.100)
+    # The SC and TC core/extra split changed along with the three base faces.
+    changed = family.split()[0] in WEST or family.endswith((" SC", " TC"))
+    version, revision = (VERSION, 0.102) if changed else ("0.1.0", 0.100)
     fields = {
-        0: "\n".join(rights),
+        0: "\n".join(dict.fromkeys(rights)),
         1: legacy_family,
         2: "Regular",
         3: f"{version};FMCN;{ps_name}",

@@ -29,6 +29,8 @@ def core_charset(region):
     # Stable, locally reproducible sets. Level 1 Big5 ends at C67E.
     codec, first, last = ("gb2312", 0xB0A1, 0xF7FE) if region == "SC" else ("big5", 0xA440, 0xC67E)
     cp = set(range(0x3000, 0x3040)) | set(range(0xFF01, 0xFF66))
+    # Continue ①–⑳ in core-only apps. These East Asian forms occupy two Mono cells.
+    cp.update(range(0x3251, 0x3260), range(0x32B1, 0x32C0), range(0x3280, 0x328A))  # ㉑–㊿, ㊀–㊉
     for code in range(first, last + 1):
         try:
             text = code.to_bytes(2, "big").decode(codec)

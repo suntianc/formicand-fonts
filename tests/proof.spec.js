@@ -171,6 +171,49 @@ test("lightweight copy keeps test characters and flags external fallbacks", asyn
   expect(errors).toEqual([]);
 });
 
+test("inline circles stay on the selected web face at both weights", async ({ page }) => {
+  const client = await page.context().newCDPSession(page);
+  await client.send("DOM.enable");
+  await client.send("CSS.enable");
+  await page.goto(local("Formicand-Fonts-Lite.html"));
+  await go(page, "chat");
+  const text = "⓪①②⑨⑩⑪⑳Ⓐⓐ❶❿⓫⓴⓵⓾➀➓⊕⊖⊗⊘⊙◯◯";
+  const wide = "㉑㉟㊱㊿㊀㊉";
+  await page.locator("#after .reply").evaluate((article, text) => {
+    const run = document.createElement("span");
+    run.id = "circle-proof";
+    run.textContent = text;
+    run.style.whiteSpace = "nowrap";
+    article.prepend(run);
+  }, text + wide);
+  const { root } = await client.send("DOM.getDocument");
+  const { nodeId } = await client.send("DOM.querySelector", {
+    nodeId: root.nodeId,
+    selector: "#circle-proof",
+  });
+  for (const face of faces) {
+    await page.locator("button[data-face=" + face + "]").click();
+    const region = face === "Sans" ? "UISC" : "HanSC";
+    for (const [weight, style] of [
+      ["400", "Regular"],
+      ["600", "SemiBold"],
+    ]) {
+      await page.locator("#weight").selectOption(weight);
+      await settle(page);
+      const { fonts } = await client.send("CSS.getPlatformFontsForNode", { nodeId });
+      const hits = Object.fromEntries(fonts.map((f) => [f.postScriptName, f.glyphCount]));
+      expect(hits).toEqual({
+        [`Formicand${face}-${style}`]: text.length,
+        [`Formicand${region}-${style}`]: wide.length,
+      });
+      const em = await page.locator("#circle-proof").evaluate(
+        (el) => el.getBoundingClientRect().width / parseFloat(getComputedStyle(el).fontSize),
+      );
+      expect(em).toBe(text.length * (face === "Mono" ? 0.5 : 1) + wide.length);
+    }
+  }
+});
+
 for (const scale of [1, 1.25, 1.5, 1.75, 2]) {
   test("alignment at " + scale * 100 + "% simulated density", async ({ browser }) => {
     const page = await browser.newPage({
@@ -230,8 +273,11 @@ test("responsive views fit portable and desktop widths", async ({ page }) => {
       const { extra, inside } = await page.evaluate(() => {
         const svg = document.querySelector("#drawing path.outline")?.getBoundingClientRect();
         const footer = document.querySelector(".workspace-foot").getBoundingClientRect();
+        // A stable scrollbar gutter is included in root.clientWidth on some
+        // platforms. Measure the actual layout area so even small overflows fail.
+        const root = document.documentElement;
         return {
-          extra: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+          extra: root.scrollWidth - root.getBoundingClientRect().width,
           inside: document.querySelector("#sample").hidden || svg.bottom <= footer.top + 1,
         };
       });

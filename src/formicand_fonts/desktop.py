@@ -6,7 +6,7 @@ from fontTools.ttLib import TTFont
 from fontTools.ttLib.tables._c_m_a_p import CmapSubtable
 
 from . import CACHE, STYLES
-from .font import metadata, save
+from .font import metadata, save, western_sources
 
 
 def installable_job(item):
@@ -58,7 +58,7 @@ def installable_job(item):
         f,
         f"{face} {region}",
         weight,
-        ["Iosevka" if face == "Mono" else "Inter", "NotoSans" + region],
+        list(dict.fromkeys([*western_sources(face), "NotoSans" + region])),
     )
     os = f["OS/2"]
     os.usWinAscent = max(os.usWinAscent, han["head"].yMax)

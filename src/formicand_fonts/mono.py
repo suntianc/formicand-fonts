@@ -175,6 +175,21 @@ def refine_mono(font, weight):
     metrics = font["hmtx"]
     # Joining rules, box drawing and block elements must reach the cell edges.
     fixed = {key for cp, key in cmap.items() if 0x2300 <= cp <= 0x259F or 0x2800 <= cp < 0x2900}
+    # Solid circled digits are simple outlines. Apply the same height pass
+    # as the components of ①–⑳ so ❿ and ⓫ stay the same size.
+    fixed.difference_update(cmap[cp] for cp in (*range(0x24EB, 0x24F5), 0x24FF))
+    # Keep ◯ round and slightly larger than ○ without crossing either cell edge.
+    key = cmap[0x25EF]
+    circle = glyphs[key]
+    scale = 460 / (circle.xMax - circle.xMin)
+    center = (circle.yMin + circle.yMax) / 2
+    circle.coordinates = GlyphCoordinates(
+        (round(250 + (x - 250) * scale), round(center * HEIGHT + (y - center) * scale))
+        for x, y in circle.coordinates
+    )
+    circle.recalcBounds(glyphs)
+    metrics[key] = (500, circle.xMin)
+    fixed.add(key)
     # Keep the optical centre of each cell at x = 250. Leave wider letters
     # enough space even in runs of bold W, and keep all advances unchanged.
     width, bearing = (1.045, 24) if weight == 600 else (1.065, 30)

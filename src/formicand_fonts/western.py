@@ -6,7 +6,8 @@ from fontTools.ttLib.scaleUpem import scale_upem
 from ttfautohint import ttfautohint
 
 from . import STAMP, STYLES
-from .font import from_bytes, metadata, save, subset_font, to_bytes
+from .circles import DINGBATS, install_circles
+from .font import from_bytes, metadata, save, subset_font, to_bytes, western_sources
 from .instances import instance
 from .latin import redraw
 
@@ -22,6 +23,7 @@ def western_job(item):
         c
         for c in f.getBestCmap()
         if c <= 0x25FF
+        or (is_mono and c in DINGBATS)
         or 0x27C0 <= c <= 0x292F
         or 0xA640 <= c <= 0xA69F
         or 0xA720 <= c <= 0xA7FF
@@ -36,8 +38,7 @@ def western_job(item):
         scale_upem(f, 1000)
     redraw(f, face, weight)
     f["post"].isFixedPitch = int(is_mono)
-    source = "Iosevka" if is_mono else "Inter"
-    metadata(f, face, weight, [source])
+    metadata(f, face, weight, western_sources(face))
     # Hint only the Latin masters. Preserve the source marks/anchors and let
     # the platform render CJK contours without Latin hint instructions.
     hinted = ttfautohint(
@@ -52,6 +53,8 @@ def western_job(item):
         epoch=STAMP - 2082844800,
     )
     f = from_bytes(hinted)
+    if not is_mono:
+        install_circles(f, face, weight)
     # Hinting can repeat a point flag that has OVERLAP_SIMPLE set. Only point
     # zero may carry that bit. Re-encode the raw glyf flags for strict decoders.
     glyf = f["glyf"]

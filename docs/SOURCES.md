@@ -5,8 +5,8 @@
 | 上游 | 使用位置 | 具体处理 |
 | --- | --- | --- |
 | [Inter](https://github.com/rsms/inter) | Sans 与 Text 的拉丁、希腊、西里尔文字 | 从可变字体固定光学尺寸和字重，统一为 1000 UPM，改数字、标点、字母轮廓，处理重音锚点、等宽数字与提示指令 |
-| [Iosevka Fixed 34.9.2](https://github.com/be5invis/Iosevka/releases/tag/v34.9.2) | Mono 西文 | 取非斜体 Regular 和 SemiBold 的未提示版本，限定字符集和 OpenType 功能，重画常用字母、易混字符、斜线与运算符，校正字面比例和重音锚点，重新提示 |
-| [Noto Sans CJK](https://github.com/notofonts/noto-cjk) | SC、TC、HK、JP、KR | 使用 [Google Fonts](https://github.com/google/fonts/tree/97b86ff6f36da243cc5de16185f9e82eebec2970/ofl) 各地区 TTF。固定字重，校正字面与重心，中文调整折角并替换指定字形，Mono 另校正韩文等字宽 |
+| [Iosevka Fixed 34.9.2](https://github.com/be5invis/Iosevka/releases/tag/v34.9.2) | Mono 西文及带圈符号 | 取非斜体 Regular 和 SemiBold 的未提示版本，限定字符集和 OpenType 功能，重画常用字母、易混字符、斜线与运算符，校正字面比例、圈号与重音锚点，重新提示 |
+| [Noto Sans CJK](https://github.com/notofonts/noto-cjk) | SC、TC、HK、JP、KR 及 Sans、Text 基础字体 | 使用 [Google Fonts](https://github.com/google/fonts/tree/97b86ff6f36da243cc5de16185f9e82eebec2970/ofl) 各地区 TTF。固定字重，校正字面与重心，中文调整折角并替换指定字形，Mono 另校正韩文等字宽。Sans 和 Text 的带圈符号取自 Noto Sans SC，分发西文 TTF 和核心 WOFF2 时一并保留 [Noto Sans SC 许可](../licenses/NotoSansSC-OFL.txt) |
 | Noto Sans Arabic、Hebrew、Thai、Devanagari、Bengali | B 级独立 Web 文字包 | 由同一个 Google Fonts 快照转换为 WOFF2，保留原名字形、可变轴和本地排版特性 |
 | [Inter 4.1](https://github.com/rsms/inter/releases/tag/v4.1) | 对话页的原版对照 | 原样使用 `docs/font-files/InterVariable.woff2`，与开发时的 Studio 内置文件字节一致 |
 

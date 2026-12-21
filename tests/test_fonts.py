@@ -47,6 +47,8 @@ class FontTests(unittest.TestCase):
                 self.assertEqual(n.getDebugName(17), style)
                 self.assertIn("SIL Open Font License", n.getDebugName(13))
                 self.assertIn("Copyright", n.getDebugName(0))
+                if region or face != "Mono":
+                    self.assertEqual(n.getDebugName(0).count("Adobe"), 1)
                 self.assertEqual(f["head"].unitsPerEm, 1000)
                 self.assertEqual(f["OS/2"].usWeightClass, 400 if style == "Regular" else 600)
                 self.assertGreaterEqual(f["OS/2"].usWinAscent, f["head"].yMax)
@@ -92,6 +94,35 @@ class FontTests(unittest.TestCase):
                         self.assertEqual(
                             shape(f, "中日"), ([960] if face == "Sans" else [1000]) * 2
                         )
+
+    def test_inline_circles(self):
+        # Check the transition from single to double digits, including the
+        # negative and double-circle series split across Unicode blocks.
+        labels = "①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳"
+        labels += "".join(map(chr, range(0x24B6, 0x2500)))
+        labels += "".join(map(chr, range(0x2776, 0x2794)))
+        symbols = labels + "◯⊕⊖⊗⊘⊙"
+        for region, face, style, path in files():
+            cell = 500 if face == "Mono" else 1000
+            with self.subTest(name=path.stem), TTFont(path) as font:
+                shaper = hb.Font(hb.Face(path.read_bytes()))
+                self.assertEqual(shape(shaper, symbols), [cell] * len(symbols))
+                for base in "1A!→":
+                    self.assertEqual(sum(shape(shaper, base + "\u20dd")), cell)
+                cmap = font.getBestCmap()
+                for ch in symbols:
+                    g = font["glyf"][cmap[ord(ch)]]
+                    self.assertTrue(0 < g.xMin < g.xMax < cell, ch)
+                    if ch == "◯":
+                        self.assertEqual(g.xMax - g.xMin, g.yMax - g.yMin)
+                    elif face == "Mono" and ch in labels:
+                        self.assertAlmostEqual(g.yMax - g.yMin, 700, delta=10, msg=ch)
+                    elif ch in labels:
+                        self.assertAlmostEqual(g.yMax - g.yMin, 930, delta=20, msg=ch)
+                        self.assertAlmostEqual(g.yMax + g.yMin, 760, delta=20, msg=ch)
+                        self.assertEqual(g.xMax - g.xMin, g.yMax - g.yMin, ch)
+                if region:
+                    self.assertEqual(shape(shaper, "⑳㉑㉟㊱㊿㊀㊉"), [cell] + [1000] * 6)
 
     def test_mono_screen_forms(self):
         for style in STYLES:
@@ -143,7 +174,7 @@ class FontTests(unittest.TestCase):
             f = freetype.Face(str(path))
             for px in [12, 14, 15, 16, 18, 20, 24, 28, 32]:
                 f.set_pixel_sizes(0, px)
-                for char in "0OI1lF24_.7Íĺ¼Ǻ" + ("一日中目口田回" if region else ""):
+                for char in "0OI1lF24_.7Íĺ¼Ǻ①⑨⑩⑳◯" + ("一日中目口田回㉑㊿" if region else ""):
                     self.assertNotEqual(f.get_char_index(ord(char)), 0)
                     f.load_char(char, freetype.FT_LOAD_RENDER | freetype.FT_LOAD_PEDANTIC)
                     self.assertTrue(any(f.glyph.bitmap.buffer), f"{path.stem} {px}: {char}")
@@ -183,6 +214,9 @@ class FontTests(unittest.TestCase):
             for p in files:
                 with TTFont(p) as sf:
                     new = set(sf.getBestCmap())
+                    if p.parent.name == "core":
+                        for start, end in [(0x3251, 0x325F), (0x3280, 0x3289), (0x32B1, 0x32BF)]:
+                            self.assertTrue(set(range(start, end + 1)) <= new, name)
                     self.assertTrue(new.isdisjoint(combined))
                     combined.update(new)
             face = "Sans" if prefix == "UI" else "Text"

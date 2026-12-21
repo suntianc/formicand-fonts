@@ -14,15 +14,20 @@ for case let url as URL in files where url.pathExtension == "ttf" {
     let font = CTFontCreateWithName(expected as CFString, 20, nil)
     precondition(CTFontCopyPostScriptName(font) as String == expected, expected)
     let local = url.deletingLastPathComponent().lastPathComponent != "Latin"
-    let sample = local ? "ABC123中文字" : "ABC123"
+    let circles = "⓪①②⑨⑩⑪⑳Ⓐⓐ❶❿⓫➓◯"
+    let sample = circles + "ABC123" + (local ? "中文字㉑㉟㊱㊿㊀㊉" : "")
     let codes = Array(sample.utf16)
     var glyphs = [CGGlyph](repeating: 0, count: codes.count)
     precondition(CTFontGetGlyphsForCharacters(font, codes, &glyphs, codes.count), expected)
     var advances = [CGSize](repeating: .zero, count: codes.count)
     CTFontGetAdvancesForGlyphs(font, .horizontal, glyphs, &advances, glyphs.count)
-    if expected.contains("Mono") {
-        for (index, advance) in advances.enumerated() {
-            precondition(abs(advance.width - (index < 6 ? 10 : 20)) < 0.02, expected)
+    let mono = expected.contains("Mono")
+    for (index, advance) in advances.enumerated() {
+        if index < circles.utf16.count {
+            precondition(abs(advance.width - (mono ? 10 : 20)) < 0.02, expected)
+        } else if mono {
+            let ascii = index < circles.utf16.count + 6
+            precondition(abs(advance.width - (ascii ? 10 : 20)) < 0.02, expected)
         }
     }
     checked += 1

@@ -1,2 +1,2 @@
 # Preserve the SHA-256 checksums pinned in sources.lock.json on every platform.
-licenses/*-OFL.txt text eol=lf
+licenses/*.txt text eol=lf

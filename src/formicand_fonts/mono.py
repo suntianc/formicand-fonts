@@ -191,9 +191,12 @@ def refine_mono(font, weight):
     metrics[key] = (500, circle.xMin)
     fixed.add(key)
     # Keep the optical centre of each cell at x = 250. Leave wider letters
-    # enough space even in runs of bold W, and keep all advances unchanged.
+    # enough space even in runs of bold W, and keep letter advances unchanged.
     width, bearing = (1.045, 24) if weight == 600 else (1.065, 30)
     letters = {key for cp, key in cmap.items() if chr(cp).isalnum()}
+    # Term adds fourteen mathematical symbols absent in Fixed. They have
+    # neutral Unicode widths but upstream draws them on a two-column canvas.
+    long_arrows = {cmap[c] for c in (0x27DD, 0x27DE, *range(0x27F5, 0x2800), 0x2B33) if c in cmap}
     for name in font.getGlyphOrder():
         g = glyphs[name]
         if name in fixed or not g.numberOfContours:
@@ -202,16 +205,20 @@ def refine_mono(font, weight):
             for part in g.components:
                 part.y = round(part.y * HEIGHT)
             continue
+        advance = metrics[name][0]
         scale = 1
-        if name in letters and metrics[name][0] == 500:
+        center = 250
+        if name in long_arrows and advance == 1000:
+            center, scale, advance = 500, 0.52, 500
+        elif name in letters and advance == 500:
             extent = max(250 - g.xMin, g.xMax - 250)
             if 0 < extent < 250 - bearing:
                 scale = min(width, (250 - bearing) / extent)
         g.coordinates = GlyphCoordinates(
-            (round(250 + (x - 250) * scale), round(y * HEIGHT)) for x, y in g.coordinates
+            (round(250 + (x - center) * scale), round(y * HEIGHT)) for x, y in g.coordinates
         )
         g.recalcBounds(glyphs)
-        metrics[name] = (metrics[name][0], g.xMin)
+        metrics[name] = (advance, g.xMin)
 
     # Components may occur after their parent glyph in the source order.
     for name in font.getGlyphOrder():

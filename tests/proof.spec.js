@@ -82,7 +82,7 @@ test("Chromium OpenType sanitizer accepts every installed and web face", async (
   const errors = issues(page);
   await page.goto(local("index.html"));
   const desktop = readdirSync("dist/desktop", { recursive: true }).filter((n) => n.endsWith(".ttf"));
-  expect(desktop).toHaveLength(36);
+  expect(desktop).toHaveLength(60);
   const failures = await page.evaluate(
     async (urls) => {
       const errors = [];
@@ -251,11 +251,61 @@ for (const scale of [1, 1.25, 1.5, 1.75, 2]) {
   });
 }
 
+test("the terminal proof uses embedded icons and changes shaping without editing text", async ({
+  page,
+}) => {
+  const errors = issues(page);
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send("DOM.enable");
+  await cdp.send("CSS.enable");
+  await page.goto(local("Formicand-Fonts-Lite.html") + "#terminal");
+  await settle(page);
+  const { root } = await cdp.send("DOM.getDocument");
+  const { nodeId } = await cdp.send("DOM.querySelector", {
+    nodeId: root.nodeId,
+    selector: ".powerline",
+  });
+  const code = page.locator("#terminal-input");
+  const example = await code.inputValue();
+  const sample = "a -> b => x !== y && i >= 1; // 中文";
+  await code.fill(sample);
+  await code.blur();
+  for (const weight of ["400", "600"]) {
+    await page.locator("#weight").selectOption(weight);
+    await settle(page);
+    const { fonts } = await cdp.send("CSS.getPlatformFontsForNode", { nodeId });
+    expect(fonts.map((f) => f.postScriptName)).toEqual([
+      "FormicandMonoNF-" + (weight === "400" ? "Regular" : "SemiBold"),
+    ]);
+    expect(fonts[0].isCustomFont).toBe(true);
+    for (const family of ["Mono NF", "Mono Code"]) {
+      await page.locator('[data-terminal="' + family + '"]').click();
+      await settle(page);
+      await expect(code).toHaveCSS("font-family", new RegExp("Formicand " + family));
+      const connected = await code.screenshot();
+      await page.locator("#ligatures").uncheck();
+      await settle(page);
+      expect((await code.screenshot()).equals(connected)).toBe(false);
+      await expect(code).toHaveValue(sample);
+      await page.locator("#ligatures").check();
+    }
+    await page.locator('[data-terminal="Mono NF"]').click();
+  }
+  await page.locator('[data-terminal="Mono"]').click();
+  await expect(page.locator("#ligatures")).toBeDisabled();
+  await expect(page.locator(".powerline")).toBeHidden();
+  await page.locator("#reset-code").click();
+  await expect(code).toHaveValue(example);
+  await go(page, "sample");
+  await expect(page.locator("button[data-face=Text]")).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
 test("responsive views fit portable and desktop widths", async ({ page }) => {
   await page.goto(local("index.html"));
   for (const width of [320, 390, 680, 960, 1440]) {
     await page.setViewportSize({ width, height: 860 });
-    for (const key of ["sample", "chat", "mono", "scripts"]) {
+    for (const key of ["sample", "chat", "mono", "terminal", "scripts"]) {
       await go(page, key);
       if (key === "mono") {
         await page.locator("button[data-face=Text]").click();

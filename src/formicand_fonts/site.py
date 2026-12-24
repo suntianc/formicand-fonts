@@ -8,11 +8,12 @@ from shutil import copyfile
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.ttLib import TTFont
 
-from . import CACHE, ROOT, SOURCES, STYLES, VERSION, WEST
+from . import CACHE, ROOT, SOURCES, STYLES, TERMINAL, VERSION, WEST
 from .font import subset_font, to_bytes
 
 GLYPHS = "F0O1lI247a口日目田回中"
 SPECIMEN = ROOT / "specimen"
+TERMINAL_NAMES = {face.replace(" ", ""): face for face in TERMINAL}
 
 
 def drawing(font, ch):
@@ -54,7 +55,7 @@ def short_version(folder, text):
     assets = {}
     coverage = defaultdict(set)
     for path in sorted(folder.rglob("*.woff2")):
-        if path.stem == "InterVariable":
+        if path.stem == "InterVariable" or path.parent.name == "terminal":
             continue
         f = TTFont(path, recalcTimestamp=False)
         chars = set(f.getBestCmap())
@@ -99,6 +100,8 @@ def css_for(folder, embedded, overrides=None):
         elif stem.startswith("FormicandGrid"):
             name = "FC Grid"
             ranges = "unicode-range:U+1100-11FF,U+302E-302F,U+3131-318E,U+31B4-31B7,U+31BB,U+A960-A97C,U+AC00-D7FB,U+FFA0-FFDC;"
+        elif file.parent.name == "terminal":
+            name = "Formicand " + TERMINAL_NAMES[stem[9:].split("-")[0]]
         elif stem.startswith("Formicand"):
             name = "Formicand " + stem[9:].split("-")[0]
         elif stem.startswith("NotoSans"):
@@ -130,6 +133,8 @@ def specimen(target, *, standalone=True):
     license_set = {}
     for f in sorted((ROOT / "licenses").glob("*-OFL.txt")):
         license_set.setdefault(f.read_text(encoding="utf8"), []).append(f.name[:-8])
+    notices = (ROOT / "licenses" / "NerdFonts-NOTICES.txt").read_text(encoding="utf8")
+    license_set[notices] = ["Nerd Fonts · Symbols Only"]
     data = {
         "shapes": shape_data(target),
         "choices": GLYPHS,

@@ -27,6 +27,7 @@ try {
   }
   await record("sample", "specimen");
   await record("mono", "alignment");
+  await record("terminal", "terminal");
   await page.locator("#theme").click();
   await page.locator('nav a[href="#chat"]').click();
   await page.locator("#split").check();

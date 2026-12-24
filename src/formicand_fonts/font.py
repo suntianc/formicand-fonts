@@ -5,8 +5,9 @@ from pathlib import Path
 
 from fontTools import subset
 from fontTools.ttLib import TTFont, newTable
+from fontTools.ttLib.tables._c_m_a_p import CmapSubtable
 
-from . import ROOT, STAMP, STYLES, VERSION, WEST
+from . import ROOT, STAMP, STYLES, TERMINAL, VERSION, WEST
 
 
 def subset_font(font, unicodes, *, features=None):
@@ -41,8 +42,24 @@ def save(font, dest: Path):
     font.save(dest)
 
 
+def finish_cmap(f, codes):
+    """Publish new glyphs in BMP and full Unicode subtables, including plane 15 icons."""
+    order = f["glyf"].glyphOrder
+    if len(order) > 65535:
+        raise ValueError("Too many glyphs for TrueType")
+    f.setGlyphOrder(order)
+    f["maxp"].numGlyphs = len(order)
+    cmaps = []
+    for form, pid, eid in [(4, 0, 3), (4, 3, 1), (12, 0, 4), (12, 3, 10)]:
+        table = CmapSubtable.newSubtable(form)
+        table.platformID, table.platEncID, table.language = pid, eid, 0
+        table.cmap = {c: n for c, n in codes.items() if form == 12 or c < 0xFFFF}
+        cmaps.append(table)
+    f["cmap"].tables = cmaps
+
+
 def western_sources(face):
-    return ["Iosevka"] if face == "Mono" else ["Inter", "NotoSansSC"]
+    return ["Iosevka"] if face.startswith("Mono") else ["Inter", "NotoSansSC"]
 
 
 def metadata(f, family, weight, sources):
@@ -60,10 +77,20 @@ def metadata(f, family, weight, sources):
         )
     if "Inter" in sources:
         rights.append("Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)")
+    if family.startswith("Mono NF"):
+        rights += [
+            "Copyright (c) 2014 Ryan L McIntyre",
+            "Copyright (c) 2016, Ryan McIntyre. Additional credits in NerdFonts-NOTICES.txt.",
+        ]
+        sources = [*sources, "Symbols Nerd Font Mono 3.5.1"]
     rights.append("Formicand Fonts contributors. Modified outlines and metrics.")
-    # The SC and TC core/extra split changed along with the three base faces.
-    changed = family.split()[0] in WEST or family.endswith((" SC", " TC"))
-    version, revision = (VERSION, 0.102) if changed else ("0.1.0", 0.100)
+    # Version only the changed fonts. Existing web and desktop files stay byte-identical.
+    if family.startswith(TERMINAL):
+        version, revision = VERSION, 0.103
+    elif family.split()[0] in WEST or family.endswith((" SC", " TC")):
+        version, revision = "0.1.2", 0.102
+    else:
+        version, revision = "0.1.0", 0.100
     fields = {
         0: "\n".join(dict.fromkeys(rights)),
         1: legacy_family,

@@ -5,7 +5,7 @@ import os
 from concurrent.futures import ProcessPoolExecutor
 from itertools import product
 
-from src.formicand_fonts import CJK, DIST, EXTRA, STYLES, WEST
+from src.formicand_fonts import CJK, DIST, EXTRA, FAMILIES, STYLES, WEST
 from src.formicand_fonts.companion import companion_job
 from src.formicand_fonts.desktop import installable_job
 from src.formicand_fonts.grid import grid_job
@@ -35,12 +35,13 @@ def main():
                 for _ in pool.map(fn, ((task, DIST) for task in tasks)):
                     pass
 
-            build(western_job, product(WEST, STYLES))
+            # The Code job also exports NF from the same hinted master.
+            build(western_job, product((*WEST, "Mono Code"), STYLES))
             build(regional_job, product(CJK, STYLES, [False]))
             build(regional_job, product(("SC", "TC", "HK"), STYLES, [True]))
             build(grid_job, STYLES)
             build(companion_job, EXTRA)
-            build(installable_job, product(CJK, STYLES, WEST))
+            build(installable_job, product(CJK, STYLES, FAMILIES))
     specimen(DIST)
     print("Ready:", DIST / "Formicand-Fonts.html")
 

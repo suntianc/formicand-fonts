@@ -1,6 +1,6 @@
 [project]
 name = "formicand-fonts"
-version = "0.1.2"
+version = "0.1.3"
 description = "Offline type specimens and reproducible Formicand font builds"
 license = "MIT"
 requires-python = ">=3.11,<3.15"

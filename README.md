@@ -1,8 +1,10 @@
 # Formicand Fonts
 
-为桌面界面、对话阅读和代码混排制作的横排字体。当前是 **0.1.2 本地试字版**，基于开源字库定制。字体工程与 Formicand 应用独立构建。
+为桌面界面、对话阅读、代码和终端制作的横排字体。当前是 **0.1.3 本地试字版**。字体工程与 Formicand 应用独立构建。
 
-0.1.2 统一了 Sans 和 Text 中带圈数字、字母的大小，补齐了 ⑩–⑳ 等缺字。简繁中文核心字库现在包含 ㉑–㊿ 和 ㊀–㊉。Mono 保留原有列宽，连写的 ◯◯ 不再相交。三个家族的常规、半粗和五个地区的桌面字体同步更新。可在「自由试字」中切换字体和字重比较。
+**用 Oh My Zsh 或 Powerlevel10k 时，选 Formicand Mono NF。** 它带有 Nerd Fonts v3 图标、Powerline 分隔符和编程连字。编辑器只需要连字时可选 Mono Code。原版 Mono 保留逐字符显示，三款可以并存。
+
+打开试字页的「终端」，切换字体、字重和「编程连字」，也可以粘贴代码。比如 `a => b` 中的 `=>` 可以连成双线箭头，仍占两格，复制出的字符不变。
 
 [语言优先级与验收标准](docs/PRIORITIES.md) · [试字与安装](docs/INSTALL.md) · [来源与许可](docs/SOURCES.md) · [设计与实现](docs/DESIGN.md) · [验证记录](docs/VALIDATION.md)
 
@@ -21,8 +23,10 @@
 | A · Formicand Sans | 中文常规汉字字宽 0.96 em，笔画略厚 | 比例数字，可选表格等宽 | 侧栏、模型菜单、按钮、设置路径与工具名 |
 | B · Formicand Text | 常规汉字字宽 1 em，保留字间留白 | 比例数字，可选表格等宽 | 长回复、中文说明、交付物 |
 | C · Formicand Mono | ASCII 一格，全角文字两格，组合标记可为零宽 | 固定字宽 | 代码、终端、日志、需对齐的文本 |
+| Formicand Mono Code | 与 Mono 同列宽，支持编程连字 | 固定字宽 | 代码编辑器、代码审阅 |
+| Formicand Mono NF | 在 Code 上加入 10,610 个私用区码点，图标占一格 | 固定字宽 | Oh My Zsh、Powerlevel10k、Neovim |
 
-三套字体各有 400 常规、600 半粗两个静态字重。S 级以简体中文、台湾繁体、香港繁体和英语为先。A 级覆盖日语、韩语以及欧洲文字等，B 级使用原生文字扩展包。完整范围和优先级以 [PRIORITIES.md](docs/PRIORITIES.md) 为准。
+五套字体各有 400 常规、600 半粗两个静态字重。S 级以简体中文、台湾繁体、香港繁体和英语为先。A 级覆盖日语、韩语以及欧洲文字等，B 级使用原生文字扩展包。完整范围和优先级以 [PRIORITIES.md](docs/PRIORITIES.md) 为准。
 
 ## 从源文件构建
 
@@ -63,4 +67,4 @@ npm test
 
 本项目的构建脚本、试字页代码、测试和原创文档采用 [MIT 许可证](LICENSE)。
 
-上游字体和基于它们生成的 Formicand 字体采用 SIL Open Font License 1.1。再分发字体时请保留对应的[版权声明与许可文件](licenses/)。各字体的来源和修改记录见[来源与许可](docs/SOURCES.md)。
+Formicand 字体采用 SIL Open Font License 1.1。再分发字体时请保留对应的[版权声明与许可文件](licenses/)，包括 Mono NF 的[图标来源与许可](licenses/NerdFonts-NOTICES.txt)。各字体的来源和修改记录见[来源与许可](docs/SOURCES.md)。

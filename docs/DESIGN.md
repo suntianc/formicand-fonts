@@ -12,6 +12,14 @@
 
 表内数字是构建使用的上游母版轴位置。成品为 400、600 两个静态字重。单独的拉丁字体覆盖部分希腊、西里尔、越南语字符和技术符号。JP、KR 的 Sans 复用当地的常规汉字宽度。
 
+## 编程连字与终端图标
+
+Mono Code 和 Mono NF 使用 Iosevka Term 母版。两者复用原版 Mono 的字形绘制、附标定位和地区字库，补齐提示符 `❯`、`❮`、`➜` 和常用符号。Term 中占两列的 14 个长箭头等数学符号校正为一列，西文文件只含 500 或 0 的字宽。
+
+`calt` 按前后字符替换字形。例如 `=>` 的两个字符分别绘制双线和箭头，在两格之间接合。每个字符保留原有的 500 单位进宽和独立位置。关闭 `calt` 后使用原始字形。基础 Mono 沿用 Fixed 母版，不做这类替换。
+
+[图标合并](../src/formicand_fonts/terminal.py)在西文提示完成后进行。Mono NF 保留 Code 已有的符号，另从 Nerd Fonts 3.5.1 引入两段私用区中的 10,610 个码点，包括有意留空的 `cod-blank`。两档字重共用图标轮廓。一般图标等比缩放至一列，Powerline 分隔符按行框的 980 至 −260 坐标映射，保留与相邻色块衔接的边缘。完整 Unicode 映射表同时包含平面 15 的 Material Design 图标。
+
 ## 首批轮廓
 
 - [西文绘制](../src/formicand_fonts/latin.py)　绘制 `0 1 2 4 7 F I l . : = + _ - [ ]` 共 16 个字符，包含适用的表格数字变体。Mono 采用带点的零，数字 1 有底脚，大写 I 有上下横。重音字母的宽度和定位锚点随基字校正，罗马数字等复合字保留原始部件。
@@ -41,13 +49,17 @@ SC 核心以 GB 2312 的汉字区为基础，TC 核心以 Big5 一级汉字区�
   --fc-ui: "Formicand Sans", "FC UI SC core", "FC UI SC extra", sans-serif;
   --fc-text: "Formicand Text", "FC SC core", "FC SC extra", sans-serif;
   --fc-code: "Formicand Mono", "FC Grid", "FC SC core", "FC SC extra", monospace;
+  --fc-terminal: "Formicand Mono NF", "FC Grid", "FC SC core", "FC SC extra", monospace;
 }
 article { font: 400 16px/1.75 var(--fc-text); }
 button { font: 400 14px/1.5 var(--fc-ui); }
 strong { font-weight: 600; }
 code { font: 400 15px/1.65 var(--fc-code); }
+.terminal { font: 400 16px/1.24 var(--fc-terminal); font-variant-ligatures: contextual; }
 .amount { font-variant-numeric: tabular-nums; }
 ```
+
+Mono Code 和 Mono NF 的 Web 文件在 `web/terminal/`。只需编程连字时，把示例中的 `Formicand Mono NF` 换成 `Formicand Mono Code`。两者复用地区包与 Grid，未引入终端样式的页面不必加载这四个文件。
 
 Text 与 Sans 内含 OpenType `tnum`。要进行严格的数字列对齐，建议同时关闭数字间的字距调整。等宽测量时保持字符间距为 0，并避免逐字符取整。
 

@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZIP_STORED, ZipFile, ZipInfo
 
-from src.formicand_fonts import CJK, DIST, ROOT, VERSION
+from src.formicand_fonts import CJK, DIST, FAMILIES, ROOT, STYLES, TERMINAL, VERSION
 from src.formicand_fonts.sources import sha
 
 PACKAGES = DIST / "packages"
@@ -13,8 +13,19 @@ PACKAGES = DIST / "packages"
 def inputs():
     desktop = sorted((DIST / "desktop").glob("*/*.ttf"))
     web = sorted((DIST / "web").glob("*/*.woff2"))
-    if len(desktop) != 36 or len(web) != 38:
-        raise ValueError(f"Expected 36 TTF and 38 WOFF2 files, got {len(desktop)} and {len(web)}")
+    expected = {
+        DIST
+        / "desktop"
+        / (region or "Latin")
+        / f"Formicand{face.replace(' ', '')}{region}-{style}.ttf"
+        for region in ("", *CJK)
+        for face in FAMILIES
+        for style in STYLES.values()
+    }
+    if set(desktop) != expected:
+        raise ValueError(f"Unexpected or missing desktop files: {set(desktop) ^ expected}")
+    if len(web) != 42:
+        raise ValueError(f"Expected 42 WOFF2 files, got {len(web)}")
     return desktop, web
 
 
@@ -57,11 +68,17 @@ def main():
         ROOT / "docs" / "PRIORITIES.md",
         ROOT / "docs" / "SOURCES.md",
         ROOT / "sources.lock.json",
+        ROOT / "licenses" / "NerdFonts-NOTICES.txt",
         *sorted((ROOT / "licenses").glob("*-OFL.txt")),
     ]
     artifacts = []
     for region in CJK:
-        artifacts.append(create(region, notices + [p for p in desktop if p.parent.name == region]))
+        fonts = [p for p in desktop if p.parent.name == region]
+        artifacts.append(create(region, notices + fonts))
+        for face in TERMINAL:
+            stem = face.replace(" ", "")
+            pair = [p for p in fonts if p.name.startswith("Formicand" + stem)]
+            artifacts.append(create(f"{stem}-{region}", notices + pair))
     artifacts.append(
         create("Full", notices + desktop + web + [DIST / "index.html", DIST / "fonts.css"])
     )

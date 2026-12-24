@@ -271,7 +271,7 @@ function refresh() {
   $$(".current-size").forEach((el) =>
     text(el, $("#size").value + " px  /  " + Number($("#line").value).toFixed(2)),
   );
-  $$(".faces button").forEach((btn) => press(btn, btn.dataset.face === face));
+  $$("button[data-face]").forEach((btn) => press(btn, btn.dataset.face === face));
   plot();
   inputHint();
   requestAnimationFrame(measure);
@@ -283,13 +283,39 @@ function preset(face) {
   $("#weight").value = "400";
   refresh();
 }
-for (const btn of $$(".faces button"))
+for (const btn of $$("button[data-face]"))
   btn.onclick = () => {
     root.dataset.face = btn.dataset.face;
     refresh();
   };
 for (const selector of ["#size", "#line", "#weight"]) $(selector).oninput = refresh;
-$("#refresh").onclick = () => preset(root.dataset.face);
+function terminalFace(face) {
+  const nf = face === "Mono NF";
+  const original = face === "Mono";
+  const panel = $("#terminal");
+  panel.style.setProperty("--terminal-font", '"Formicand ' + face + '"');
+  panel.classList.toggle("with-icons", nf);
+  text($("#terminal-name"), "Formicand " + face);
+  text($("#prompt-name"), nf ? "Oh My Zsh · Powerlevel10k" : "Zsh");
+  text($("#chevron"), original ? "$" : "❯");
+  for (const b of $$("[data-terminal]")) press(b, b.dataset.terminal === face);
+  $("#ligatures").disabled = original;
+  $("#ligatures").checked = !original;
+  $("#ligatures").onchange();
+}
+$("#ligatures").onchange = () => {
+  $("#terminal").classList.toggle("with-ligatures", $("#ligatures").checked);
+};
+for (const b of $$("[data-terminal]")) b.onclick = () => terminalFace(b.dataset.terminal);
+$("#reset-code").onclick = () => {
+  const input = $("#terminal-input");
+  input.value = input.defaultValue;
+  input.focus();
+};
+$("#refresh").onclick = () => {
+  preset(root.dataset.face);
+  if (root.dataset.page === "terminal") terminalFace("Mono NF");
+};
 $("[data-action=reset-text]").onclick = () => {
   $("#input").value = $("#input").defaultValue;
   regionPicker.value = "SC";
@@ -303,7 +329,7 @@ function theme(value) {
 }
 $("#theme").onclick = () => theme(root.dataset.theme === "light" ? "dark" : "light");
 function openPage() {
-  const page = ["sample", "mono", "chat", "scripts"].includes(location.hash.slice(1))
+  const page = ["sample", "mono", "chat", "terminal", "scripts"].includes(location.hash.slice(1))
     ? location.hash.slice(1)
     : "sample";
   root.dataset.page = page;
@@ -314,7 +340,11 @@ function openPage() {
       document.title = "Formicand Fonts · " + a.textContent;
     } else a.removeAttribute("aria-current");
   }
-  preset(page === "mono" ? "Mono" : "Text");
+  const terminal = page === "terminal";
+  $("#base-faces").hidden = terminal;
+  $("#terminal-faces").hidden = !terminal;
+  if (terminal) terminalFace("Mono NF");
+  preset(page === "mono" || terminal ? "Mono" : "Text");
   window.scrollTo(0, 0);
 }
 window.addEventListener("hashchange", openPage);

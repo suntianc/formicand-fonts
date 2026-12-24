@@ -13,14 +13,15 @@ from fontTools.ttLib import TTFont
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "dist"
 REGIONS = ("SC", "TC", "HK", "JP", "KR")
-FACES = ("Sans", "Text", "Mono")
+FACES = ("Sans", "Text", "Mono", "Mono Code", "Mono NF")
 STYLES = ("Regular", "SemiBold")
 SAMPLES = json.loads((ROOT / "specimen" / "languages.json").read_text(encoding="utf8"))
 
 
 def files():
     for region, family, style in product(["", *REGIONS], FACES, STYLES):
-        path = OUT / "desktop" / (region or "Latin") / f"Formicand{family}{region}-{style}.ttf"
+        stem = "Formicand" + family.replace(" ", "")
+        path = OUT / "desktop" / (region or "Latin") / f"{stem}{region}-{style}.ttf"
         yield region, family, style, path
 
 
@@ -47,7 +48,7 @@ class FontTests(unittest.TestCase):
                 self.assertEqual(n.getDebugName(17), style)
                 self.assertIn("SIL Open Font License", n.getDebugName(13))
                 self.assertIn("Copyright", n.getDebugName(0))
-                if region or face != "Mono":
+                if region or not face.startswith("Mono"):
                     self.assertEqual(n.getDebugName(0).count("Adobe"), 1)
                 self.assertEqual(f["head"].unitsPerEm, 1000)
                 self.assertEqual(f["OS/2"].usWeightClass, 400 if style == "Regular" else 600)
@@ -56,8 +57,8 @@ class FontTests(unittest.TestCase):
                 self.assertEqual((f["hhea"].ascent, f["hhea"].descent), (980, -260))
                 self.assertEqual(f["OS/2"].fsType, 0)
                 self.assertIn("fpgm", f)
-                self.assertEqual(f["post"].isFixedPitch, int(face == "Mono"))
-        self.assertEqual(len(names), 36)
+                self.assertEqual(f["post"].isFixedPitch, int(face.startswith("Mono")))
+        self.assertEqual(len(names), 60)
 
     def test_only_first_point_can_mark_overlap(self):
         for path in (OUT / "desktop" / "Latin").glob("*.ttf"):
@@ -71,11 +72,11 @@ class FontTests(unittest.TestCase):
         for region, face, style, path in files():
             with self.subTest(name=path.stem):
                 f = hb.Font(hb.Face(path.read_bytes()))
-                if face == "Mono":
+                if face.startswith("Mono"):
                     with TTFont(path) as sf:
                         cmap = sf.getBestCmap()
                         advances = {sf["hmtx"][g][0] for g in cmap.values()}
-                        self.assertFalse(advances - {0, 500, 1000}, advances)
+                        self.assertEqual(advances, {0, 500, 1000} if region else {0, 500})
                     self.assertEqual(shape(f, "".join(chr(i) for i in range(32, 127))), [500] * 95)
                     for text in ["ABC123", "iiiiii", "WWWWWW", "0O1lI_"]:
                         self.assertEqual(sum(shape(f, text)), 3000)
@@ -95,6 +96,60 @@ class FontTests(unittest.TestCase):
                             shape(f, "中日"), ([960] if face == "Sans" else [1000]) * 2
                         )
 
+    def test_operator_shaping_and_cursor_columns(self):
+        operators = ("->", "=>", "<-", "==", "===", "!=", "!==", ">=", "<=", "<=>", "::", "...")
+        for _, face, _, path in files():
+            if not face.startswith("Mono"):
+                continue
+            f = hb.Font(hb.Face(path.read_bytes()))
+            for op in operators:
+                with self.subTest(font=path.stem, operator=op):
+                    buf = hb.Buffer()
+                    buf.add_str(op)
+                    buf.guess_segment_properties()
+                    hb.shape(f, buf)
+                    nominal = [f.get_nominal_glyph(ord(c)) for c in op]
+                    glyphs = [i.codepoint for i in buf.glyph_infos]
+                    self.assertEqual(glyphs != nominal, face != "Mono")
+                    self.assertEqual([g.cluster for g in buf.glyph_infos], list(range(len(op))))
+                    self.assertEqual([p.x_advance for p in buf.glyph_positions], [500] * len(op))
+                    buf.clear_contents()
+                    buf.add_str(op)
+                    buf.guess_segment_properties()
+                    hb.shape(f, buf, {"calt": False})
+                    self.assertEqual([i.codepoint for i in buf.glyph_infos], nominal)
+
+    def test_nerd_font_prompt_and_private_use_coverage(self):
+        import zipfile
+        from io import BytesIO
+
+        with zipfile.ZipFile(ROOT / ".cache/sources/NerdFontsSymbolsOnly.zip") as z:
+            symbols = TTFont(BytesIO(z.read("SymbolsNerdFontMono-Regular.ttf")))
+        private = {cp for cp in symbols.getBestCmap() if unicodedata.category(chr(cp)) == "Co"}
+        self.assertEqual(len(private), 10610)
+        prompt = "╭─ \uf179 \uf07c ~/repo \uf126 main ❮❯➜ \ue0a0\ue0b0\ue0b2 \U000f02a2"
+        for _, face, _, path in files():
+            if not face.startswith("Mono"):
+                continue
+            with self.subTest(font=path.stem), TTFont(path) as f:
+                cmap = f.getBestCmap()
+                if face != "Mono NF":
+                    self.assertTrue(private.isdisjoint(cmap))
+                    continue
+                self.assertTrue(private <= cmap.keys())
+                self.assertEqual({f["hmtx"][cmap[c]][0] for c in private}, {500})
+                self.assertIn("Ryan McIntyre", f["name"].getDebugName(0))
+                h = hb.Font(hb.Face(path.read_bytes()))
+                self.assertEqual(shape(h, prompt), [500] * len(prompt))
+                for cp in (0xE0B0, 0xE0B2):
+                    glyph = f["glyf"][cmap[cp]]
+                    self.assertGreaterEqual(glyph.yMax, f["hhea"].ascent)
+                    self.assertLessEqual(glyph.yMin, f["hhea"].descent)
+                    if cp == 0xE0B0:
+                        self.assertLessEqual(glyph.xMin, 0)
+                    else:
+                        self.assertGreaterEqual(glyph.xMax, 500)
+
     def test_inline_circles(self):
         # Check the transition from single to double digits, including the
         # negative and double-circle series split across Unicode blocks.
@@ -103,7 +158,7 @@ class FontTests(unittest.TestCase):
         labels += "".join(map(chr, range(0x2776, 0x2794)))
         symbols = labels + "◯⊕⊖⊗⊘⊙"
         for region, face, style, path in files():
-            cell = 500 if face == "Mono" else 1000
+            cell = 500 if face.startswith("Mono") else 1000
             with self.subTest(name=path.stem), TTFont(path) as font:
                 shaper = hb.Font(hb.Face(path.read_bytes()))
                 self.assertEqual(shape(shaper, symbols), [cell] * len(symbols))
@@ -115,7 +170,7 @@ class FontTests(unittest.TestCase):
                     self.assertTrue(0 < g.xMin < g.xMax < cell, ch)
                     if ch == "◯":
                         self.assertEqual(g.xMax - g.xMin, g.yMax - g.yMin)
-                    elif face == "Mono" and ch in labels:
+                    elif face.startswith("Mono") and ch in labels:
                         self.assertAlmostEqual(g.yMax - g.yMin, 700, delta=10, msg=ch)
                     elif ch in labels:
                         self.assertAlmostEqual(g.yMax - g.yMin, 930, delta=20, msg=ch)

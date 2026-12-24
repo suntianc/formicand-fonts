@@ -61,6 +61,108 @@
 .switch input:checked + span:before {
   transform: translateX(12px);
 }
+#terminal:not(.with-icons) .nf-only {
+  display: none;
+}
+#terminal .switch:has(input:disabled) {
+  opacity: 0.55;
+  cursor: default;
+}
+.terminal-screen {
+  color: #f8f5ed;
+  background: #191c22;
+  border-radius: 14px;
+  --pad: clamp(18px, 3vw, 40px);
+}
+.terminal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  padding: 16px var(--pad);
+  border-bottom: 1px solid #34373e;
+  color: #b9bfc9;
+  font: 400 13px/1.5 var(--mono);
+}
+.terminal-scroll {
+  overflow: auto;
+  border-radius: 0 0 14px 14px;
+}
+.terminal-scroll:focus-visible {
+  outline: 2px solid var(--orange);
+}
+.terminal-content,
+#terminal-input {
+  font: var(--weight) var(--size)/var(--leading) var(--terminal-font), "FC Grid", var(--region), monospace;
+  font-variant-ligatures: no-contextual;
+  -webkit-font-smoothing: auto;
+}
+.with-ligatures .terminal-content,
+.with-ligatures #terminal-input {
+  font-variant-ligatures: contextual;
+}
+.terminal-content {
+  width: max-content;
+  min-width: 100%;
+  padding: 1.5em var(--pad) 1.7em;
+}
+.terminal-content > div {
+  white-space: pre;
+}
+.terminal-content .prompt {
+  line-height: 1.24;
+}
+.terminal-content .status {
+  float: right;
+  margin-left: 2em;
+  color: #a5e4bb;
+}
+.terminal-content .rail {
+  color: #808b9c;
+}
+.terminal-content .path {
+  color: #8bcbff;
+}
+.terminal-content .branch {
+  color: #a5e4bb;
+}
+.terminal-content .option {
+  color: #ffb489;
+}
+.terminal-content .file {
+  margin-left: 1.5em;
+}
+.powerline {
+  display: flex;
+  overflow: clip;
+  margin-top: 1.35em;
+  line-height: 1.24;
+  color: #191c22;
+  --mode: #ffb489;
+  --folder: #8bcbff;
+  --git: #a5e4bb;
+}
+.powerline .mode {
+  background: var(--mode);
+}
+.powerline .to-folder,
+.powerline .folder {
+  background: var(--folder);
+}
+.powerline .to-folder {
+  color: var(--mode);
+}
+.powerline .to-git,
+.powerline .git {
+  background: var(--git);
+}
+.powerline .to-git {
+  color: var(--folder);
+}
+.powerline .to-end {
+  color: var(--git);
+}
 .pair {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -440,6 +542,12 @@ details pre {
   }
 }
 @media (max-width: 640px) {
+  .terminal-content .status {
+    display: none;
+  }
+  #terminal-name {
+    font-size: clamp(26px, 7.8vw, 36px);
+  }
   .mast {
     padding-top: 13px;
   }

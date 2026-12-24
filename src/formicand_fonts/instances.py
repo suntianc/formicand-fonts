@@ -12,12 +12,11 @@ from .sources import sha
 
 def instance(name, weight, *, compact=False):
     # For the same apparent darkness on screen, use lighter CJK emphasis and
-    # a slightly heavier mono. Iosevka Fixed keeps operator ligatures disabled.
-    if name == "Mono":
-        with ZipFile(SOURCES / "IosevkaFixed.zip") as z:
-            return TTFont(
-                BytesIO(z.read(f"IosevkaFixed-{STYLES[weight]}.ttf")), recalcTimestamp=False
-            )
+    # a slightly heavier mono. Code and NF share the same contextual alternates.
+    if name in ("Mono", "Mono Code"):
+        master = "IosevkaFixed" if name == "Mono" else "IosevkaTerm"
+        with ZipFile(SOURCES / f"{master}.zip") as z:
+            return TTFont(BytesIO(z.read(f"{master}-{STYLES[weight]}.ttf")), recalcTimestamp=False)
     if name == "Text":
         font, axes = "Inter", {"opsz": 14, "wght": {400: 402, 600: 570}[weight]}
     elif name == "Sans":

@@ -28,16 +28,21 @@
    </svg>
    Formicand Fonts
   </a>
-  <nav aria-label="样张视图"><a href="#sample">字体样张</a><a href="#chat">对话排版</a><a href="#mono">等宽校样</a><a href="#scripts">多语言</a></nav>
+  <nav aria-label="样张视图"><a href="#sample">字体样张</a><a href="#chat">对话排版</a><a href="#mono">等宽校样</a><a href="#terminal">终端</a><a href="#scripts">多语言</a></nav>
   <div class="top-end"><button id="theme" class="round" aria-label="切换深浅主题" title="切换深浅主题"><svg class="icon"><use href="#moon"/></svg></button><button class="info" id="about">v/*VERSION*/ <span>↗</span></button></div>
  </div>
 </header>
 <main class="shell">
  <div class="toolbar">
-  <div class="faces" aria-label="字体家族" role="group">
+  <div class="faces" id="base-faces" aria-label="字体家族" role="group">
     <button data-face="Sans"><kbd>A</kbd>Sans<span>界面</span></button>
     <button data-face="Text" aria-pressed="true"><kbd>B</kbd>Text<span>正文</span></button>
     <button data-face="Mono"><kbd>C</kbd>Mono<span>等宽</span></button>
+  </div>
+  <div class="faces" id="terminal-faces" aria-label="等宽字体" role="group" hidden>
+    <button data-terminal="Mono NF" aria-pressed="true">Mono NF<span>终端</span></button>
+    <button data-terminal="Mono Code" aria-pressed="false">Mono Code<span>连字</span></button>
+    <button data-terminal="Mono" aria-pressed="false">Mono<span>原版</span></button>
   </div>
   <div class="tools">
    <label class="slider">字号<input id="size" type="range" min="12" max="36" value="18"><output for="size">18 px</output></label>
@@ -98,6 +103,31 @@ A quiet morning in Shanghai.  0123456789  /  0O  1lI  2Z  5S
    </div>
   </div>
  </section>
+ <section id="terminal" class="pane" hidden>
+  <div class="section-title">
+   <div><div class="caption"><span class="dash"></span>TERMINAL PROOF</div><h1 id="terminal-name">Formicand Mono NF</h1></div>
+   <label class="switch"><input type="checkbox" id="ligatures" checked><span></span>编程连字</label>
+  </div>
+  <div class="terminal-screen" dir="ltr">
+   <div class="terminal-header"><span id="prompt-name">Oh My Zsh · Powerlevel10k</span><span class="current-size"></span></div>
+   <div class="terminal-scroll" tabindex="0" role="region" aria-label="终端排版样例">
+    <div class="terminal-content">
+     <div class="prompt"><span class="status nf-only">&#xf00c;  1.2s   &#xf017; 14:32</span><span class="rail">╭─</span> <span class="path"><span class="nf-only">&#xf179;  &#xf07c; </span>~/开发/formicand</span>  <span class="branch"><span class="nf-only">&#xf126; </span>main</span></div>
+     <div class="prompt"><span class="rail">╰─</span> <span class="branch"><span id="chevron">❯</span> git</span> status <span class="option">--short</span></div>
+     <div class="file"><span class="option">M</span>  <span class="nf-only path">&#xe628; </span>src/search.ts</div>
+     <div class="file"><span class="branch">A</span>  <span class="nf-only path">&#xf48a; </span>docs/离线搜索.md</div>
+     <div class="nf-only powerline" aria-label="Powerline 分隔符与图标"><span class="mode"> &#xf120; zsh </span><span class="to-folder">&#xe0b0;</span><span class="folder"> &#xf115; formicand </span><span class="to-git">&#xe0b0;</span><span class="git"> &#xe0a0; main &#xe0b1; &#xf02a2; 2 </span><span class="to-end">&#xe0b0;</span></div>
+    </div>
+   </div>
+  </div>
+  <div class="writing">
+   <div class="subhead"><label for="terminal-input">试写代码</label><button class="text-button" id="reset-code">还原示例</button></div>
+   <textarea id="terminal-input" rows="4" spellcheck="false" autocorrect="off" autocapitalize="off" wrap="off" dir="ltr">const active = tasks.filter(t => t.status !== "完成");
+if (count >= 1 || limit <= 0) return count === 0;
+
+->   =>   &lt;-   &lt;=&gt;   !=   ==   ===   !==   &lt;=   &gt;=   ::   ...</textarea>
+  </div>
+ </section>
  <section id="scripts" class="pane" hidden>
   <div class="section-title"><div><div class="caption"><span class="dash"></span>LANGUAGE PROOF</div><h1>同字不同形</h1></div>
     <div class="toggles" id="lang-filter" role="group" aria-label="按语言优先级筛选"><button data-tier="all" aria-pressed="true">全部</button><button data-tier="S">S</button><button data-tier="A">A</button><button data-tier="B">B</button></div>
@@ -112,7 +142,7 @@ A quiet morning in Shanghai.  0123456789  /  0O  1lI  2Z  5S
  <p>/*VERSION*/ · 离线试字版</p>
  <p>界面、长文和代码分别使用 Sans、Text、Mono。桌面字体按地区独立安装。SC 对应简体，TC 对应台湾繁体，HK 对应香港繁体，JP 与 KR 分别对应日本和韩国。</p>
  <p>对话页的原版参考沿用 Inter 与系统字体组合。不同系统的实际字形会有差异。多语言页的 S、A、B 代表设计优先级。B 级使用独立的 Noto 扩展，超出范围的字符由系统补充。</p>
- <p>字库基于 Inter、Iosevka Fixed 及 Noto Sans 等开源字体定制。核心和扩展字库均随样张离线提供。页面不会上传试字内容。</p>
+ <p>字库基于 Inter、Iosevka Fixed、Iosevka Term 及 Noto Sans 等开源字体定制。Mono NF 加入 Nerd Fonts 单格图标。核心和扩展字库均随样张离线提供。页面不会上传试字内容。</p>
  <div id="credits"></div>
 </form></dialog>
 <template id="conversation"><article class="reply">

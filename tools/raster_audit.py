@@ -7,7 +7,7 @@ from unicodedata import category
 import freetype
 
 # Explicitly blank script fillers, Braille pattern blank and invisible operators.
-BLANK = {0x115F, 0x1160, 0x2800, 0x3164, 0xFFA0, 0x034F, 0x17B4, 0x17B5}
+BLANK = {0x115F, 0x1160, 0x2800, 0x3164, 0xFFA0, 0x034F, 0x17B4, 0x17B5, 0xEC03}  # cod-blank
 
 
 def audit(font):
@@ -16,7 +16,8 @@ def audit(font):
     count = 0
     empty = []
     for cp, idx in face.get_chars():
-        if cp in BLANK or category(chr(cp))[0] in {"C", "Z"}:
+        kind = category(chr(cp))
+        if cp in BLANK or (kind[0] in {"C", "Z"} and kind != "Co"):
             continue
         face.load_glyph(idx, freetype.FT_LOAD_RENDER | freetype.FT_LOAD_PEDANTIC)
         count += 1

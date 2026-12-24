@@ -10,13 +10,15 @@ from .circles import DINGBATS, install_circles
 from .font import from_bytes, metadata, save, subset_font, to_bytes, western_sources
 from .instances import instance
 from .latin import redraw
+from .terminal import add_symbols
 
 
 def western_job(item):
     (face, weight), target = item
     target = Path(target)
     f = instance(face, weight)
-    is_mono = face == "Mono"
+    is_mono = face.startswith("Mono")
+    code = face == "Mono Code"
     # Keep Greek, Cyrillic, Vietnamese marks, maths and box drawing; avoid
     # pulling the original fixed family's stylistic sets or emoji into the core.
     codes = {
@@ -24,6 +26,7 @@ def western_job(item):
         for c in f.getBestCmap()
         if c <= 0x25FF
         or (is_mono and c in DINGBATS)
+        or (code and (0x2600 <= c <= 0x27BF or 0x2B00 <= c <= 0x2BFF))
         or 0x27C0 <= c <= 0x292F
         or 0xA640 <= c <= 0xA69F
         or 0xA720 <= c <= 0xA7FF
@@ -31,12 +34,14 @@ def western_job(item):
         or c in {0x2713, 0x2717, 0x27F5, 0x27F6, 0x27F7, 0xFFFD}
     }
     features = ["mark", "mkmk", "ccmp", "locl", "curs", "rlig"]
+    if code:
+        features.append("calt")
     if not is_mono:
         features += ["kern", "tnum", "pnum", "frac", "numr", "dnom", "sups", "subs"]
     subset_font(f, codes, features=features)
     if f["head"].unitsPerEm != 1000:
         scale_upem(f, 1000)
-    redraw(f, face, weight)
+    redraw(f, "Mono" if is_mono else face, weight)
     f["post"].isFixedPitch = int(is_mono)
     metadata(f, face, weight, western_sources(face))
     # Hint only the Latin masters. Preserve the source marks/anchors and let
@@ -66,7 +71,14 @@ def western_job(item):
                     g.flags[0] |= 0x40
                     g.flags[i] &= ~0x40
     f["head"].modified = STAMP
-    name = "Formicand" + face + "-" + STYLES[weight]
-    save(f, target / "desktop" / "Latin" / (name + ".ttf"))
-    save(f, target / "web" / "core" / (name + ".woff2"))
-    print(f"{name}   {len(f.getBestCmap())} characters", flush=True)
+
+    def write(family):
+        name = "Formicand" + family.replace(" ", "") + "-" + STYLES[weight]
+        save(f, target / "desktop" / "Latin" / (name + ".ttf"))
+        save(f, target / "web" / ("terminal" if code else "core") / (name + ".woff2"))
+        print(f"{name}   {len(f.getBestCmap())} characters", flush=True)
+
+    write(face)
+    if code:
+        add_symbols(f, weight)
+        write("Mono NF")

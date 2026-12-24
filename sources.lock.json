@@ -14,6 +14,16 @@
     "sha256": "5955b2145ebe1bdf44eef6f7108a76390ec843316907aca57401721476f1fb42",
     "bytes": 104774961
   },
+  "IosevkaTerm.zip": {
+    "url": "https://github.com/be5invis/Iosevka/releases/download/v34.9.2/PkgTTF-Unhinted-IosevkaTerm-34.9.2.zip",
+    "sha256": "f5f5bbe06f693fb95528b30de32349b6d16e6434e950f43d5d6659d1f9ee27c0",
+    "bytes": 123186777
+  },
+  "NerdFontsSymbolsOnly.zip": {
+    "url": "https://github.com/ryanoasis/nerd-fonts/releases/download/v3.5.1/NerdFontsSymbolsOnly.zip",
+    "sha256": "fdca3682534f6f65e1ccb2345b0362ccf67d9b8eca7c8025330946e93e2473bc",
+    "bytes": 3055824
+  },
   "Iosevka-OFL.txt": {
     "url": "https://raw.githubusercontent.com/be5invis/Iosevka/v34.9.2/LICENSE.md",
     "sha256": "4ba53c7c1cb39279aae5f8d7d22054c485c71169920e5a36ed098b115e2e3c5d",

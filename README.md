@@ -1,70 +1,105 @@
-# Formicand Fonts
+<h1 align="center">
+  <img src="docs/assets/cover.svg" width="100%" alt="Formicand Fonts">
+</h1>
 
-为桌面界面、对话阅读、代码和终端制作的横排字体。当前是 **0.1.3 本地试字版**。字体工程与 Formicand 应用独立构建。
+<p align="center">为中西文混排设计的屏幕字体</p>
 
-**用 Oh My Zsh 或 Powerlevel10k 时，选 Formicand Mono NF。** 它带有 Nerd Fonts v3 图标、Powerline 分隔符和编程连字。编辑器只需要连字时可选 Mono Code。原版 Mono 保留逐字符显示，三款可以并存。
+<p align="center">
+  <a href="#开始试字">试字</a> ·
+  <a href="#安装字体">安装</a> ·
+  <a href="#从源文件构建">构建</a> ·
+  <a href="docs/DESIGN.md">字形设计</a> ·
+  <a href="docs/VALIDATION.md">验证记录</a>
+</p>
 
-打开试字页的「终端」，切换字体、字重和「编程连字」，也可以粘贴代码。比如 `a => b` 中的 `=>` 可以连成双线箭头，仍占两格，复制出的字符不变。
+## 选择字体
 
-[语言优先级与验收标准](docs/PRIORITIES.md) · [试字与安装](docs/INSTALL.md) · [来源与许可](docs/SOURCES.md) · [设计与实现](docs/DESIGN.md) · [验证记录](docs/VALIDATION.md)
+![Sans 的中英菜单、Text 的中文正文、Mono 与 Mono Code 的操作符对照，以及 Mono NF 的目录和 Git 分支提示符](docs/assets/families.svg)
+
+**界面与阅读**　菜单和按钮用 **Sans**，简繁中文常规汉字宽 0.96 em，笔画略厚。长文和对话用 **Text**，常规汉字宽 1 em，字间留白更充足。两款都能在比例数字和表格等宽数字之间切换。
+
+**代码与日志**　**Mono** 逐个显示操作符，**Mono Code** 支持编程连字。两款列宽相同，ASCII 字符占一格，全角文字占两格。
+
+**终端与图标**　推荐在 Oh My Zsh、Powerlevel10k 和 Neovim 中使用 **[Mono NF](docs/INSTALL.md#给终端选择字体)**。它保留 Mono Code 的连字，从 Nerd Fonts v3 引入 10,610 个私用区码点，包含单格图标和 Powerline 分隔符。
 
 ## 开始试字
 
-首次克隆后，请先[从源文件构建](#从源文件构建)，生成下文用到的 `dist/` 目录。
+当前为 **0.1.3 本地试字版**。首次克隆请先[构建字体](#从源文件构建)，再打开 `dist/index.html`。已有完整包时，解压后打开 `index.html`，保留旁边的 `web/` 目录。试字页可离线使用，无需安装字体。
 
-- **本机预览**　打开 `dist/index.html`。它按需读取相邻的 `web/` 文件。
-- **跨设备预览**　只复制 `dist/Formicand-Fonts-Lite.html` 就能试字。需要罕见字和完整地区扩展时，改用 `dist/Formicand-Fonts.html`。
-- **安装到系统**　从 `dist/desktop/SC/` 或对应地区目录选择 TTF。分区压缩包和完整离线包都在 `dist/packages/`。
+![Mono 常规的 0Oo、Mono 半粗的 1lI 和 Text 常规的带圈数字 ①⑳㊿](docs/assets/glyphs.svg)
 
-首次对比建议在 Windows 上打开「对话排版」，切到深色，勾选「与原版并排」。查看中英混排、代码、中文说明和加粗文字。字体菜单中的 A、B、C 对应三种使用场景，与语言分级相互独立。
+- **辨认字符**　在「字体样张」里选 Mono，输入 `0Oo 1lI`。数字 0 中间有点，数字 1 有底脚。点选单字可查看轮廓和控制点。
+- **对比正文**　在「对话排版」里切到深色，勾选「与原版并排」，比较中英混排和加粗效果。
+- **试连字**　在「终端」里选 Mono Code 或 Mono NF，粘贴 `a => b`，切换「编程连字」。`=>` 连成双线箭头后仍占两格，复制出来仍是 `=>`。
+- **离线分享**　从 `dist/` 单独复制 `Formicand-Fonts-Lite.html` 即可在另一台电脑试字。需要生僻字或完整地区扩展时，改用 `Formicand-Fonts.html`。
 
-| 家族 | 中文字面与间距 | 数字 | 推荐用途 |
-| --- | --- | --- | --- |
-| A · Formicand Sans | 中文常规汉字字宽 0.96 em，笔画略厚 | 比例数字，可选表格等宽 | 侧栏、模型菜单、按钮、设置路径与工具名 |
-| B · Formicand Text | 常规汉字字宽 1 em，保留字间留白 | 比例数字，可选表格等宽 | 长回复、中文说明、交付物 |
-| C · Formicand Mono | ASCII 一格，全角文字两格，组合标记可为零宽 | 固定字宽 | 代码、终端、日志、需对齐的文本 |
-| Formicand Mono Code | 与 Mono 同列宽，支持编程连字 | 固定字宽 | 代码编辑器、代码审阅 |
-| Formicand Mono NF | 在 Code 上加入 10,610 个私用区码点，图标占一格 | 固定字宽 | Oh My Zsh、Powerlevel10k、Neovim |
+## 安装字体
 
-五套字体各有 400 常规、600 半粗两个静态字重。S 级以简体中文、台湾繁体、香港繁体和英语为先。A 级覆盖日语、韩语以及欧洲文字等，B 级使用原生文字扩展包。完整范围和优先级以 [PRIORITIES.md](docs/PRIORITIES.md) 为准。
+五款字体都有 **Regular 400** 和 **SemiBold 600** 两种字重。按[地区和语言](docs/INSTALL.md#选择字体文件)选择简中、台繁、港繁、日文、韩文或西文版。
+
+### 在终端里使用简中版 Mono NF
+
+1. 在 `dist/desktop/SC/` 中选中 `FormicandMonoNFSC-Regular.ttf` 和 `FormicandMonoNFSC-SemiBold.ttf`。
+2. macOS 双击后在字体册中安装，Windows 右键选择「安装」。
+3. 在终端设置中选择 **Formicand Mono NF SC**。如果有单独的非 ASCII 字体设置，也选同一款。打开新窗口查看效果。
+
+图标显示为方框时，先核对当前窗口的字体。连字需要终端支持并启用 [OpenType `calt`](docs/DESIGN.md#编程连字与终端图标)。
+
+[终端检查命令](docs/INSTALL.md#给终端选择字体) · [网页接入](docs/DESIGN.md#使用-web-字库) · [语言覆盖](docs/PRIORITIES.md)
 
 ## 从源文件构建
 
-建议 Python 3.13 和 uv。进入项目目录后运行以下命令，路径有空格时用引号包住整个路径。
+建议使用 Python 3.13 和 uv。在仓库根目录运行以下命令。构建过程不会安装系统字体或修改 Formicand 应用。
 
 ```sh
 uv sync --locked
 uv run --locked python build.py
-uv run --locked python -m unittest discover -s tests -v
+```
+
+构建完成后，打开 `dist/index.html` 即可试字。桌面字体在 `dist/desktop/`，网页字体在 `dist/web/`。
+
+<details>
+<summary><strong>离线重建与打包</strong></summary>
+
+首次构建会下载 [sources.lock.json](sources.lock.json) 固定的公开资源，逐个校验 SHA-256。源文件缓存到 `.cache/sources/`，中间字体保存在 `.cache/instances/`。内存有限时，在构建命令末尾加 `--jobs 1`。
+
+```sh
+# 依赖和源文件已缓存时，完全离线重建
+uv run --offline --locked python build.py --offline
+
+# 完整构建后，只更新试字页
+uv run --offline --locked python build.py --offline --specimen
+
+# 生成地区包、等宽字体双字重包和完整离线包
 uv run --locked python package_fonts.py
 ```
 
-第一次构建会获取 `sources.lock.json` 中固定的公开资源并逐个验证 SHA-256。源文件保存在 `.cache/sources/`，中间字体保存在 `.cache/instances/`。在依赖与源文件已准备好的机器上可用 `uv run --offline --locked python build.py --offline` 完全离线重建。内存紧张时追加 `--jobs 1`。只修改样张时，运行 `uv run --locked python build.py --offline --specimen`。
+压缩包和校验清单在 `dist/packages/`。只需简中终端字体时，选择文件名以 `-MonoNF-SC.zip` 结尾的包。
 
-浏览器验收使用 Node 22、npm 和 Playwright。测试过程离线，在 Chromium 中逐一加载 TTF 与 WOFF2、核对实际命中的字体，并检查五档模拟像素密度和窄屏布局。
+</details>
+
+<details>
+<summary><strong>字体与浏览器验证</strong></summary>
+
+完整构建后运行字体测试。浏览器检查另需 Node.js 22、npm 和 Chromium。
 
 ```sh
+uv run --locked python -m unittest discover -s tests -v
 npm ci
 npx playwright install chromium
 npm test
 ```
 
-在 macOS 上另可运行 `swift tests/coretext.swift`。它只在当前测试进程内注册并测量字体。Windows 的 DirectWrite 观感需要单独在 Windows 上确认。
+Playwright 离线加载 TTF 和 WOFF2，检查实际命中的字体、五档模拟像素密度与窄屏布局。macOS 还可运行 `swift tests/coretext.swift`，字体只在测试进程中注册。DirectWrite 显示效果需在 Windows 上确认。
+
+</details>
 
 ## 目录
 
-| 路径 | 内容 |
-| --- | --- |
-| `src/formicand_fonts/` | 字形绘制、字面校正、地区分包、TrueType 合并与样张生成 |
-| `specimen/` | 离线页面、交互和 20 组语言样文 |
-| `tests/` | 字体数据、HarfBuzz 排版、FreeType 光栅、浏览器与 CoreText 检查 |
-| `licenses/` | 各个字体来源的版权与 OFL 1.1 许可 |
-| `dist/` | 生成的字体、试字页面、发布包和哈希清单 |
-
-本项目不会安装字体、改变系统设置或修改 Formicand 应用。
+[字体源码](src/formicand_fonts/) · [试字页](specimen/) · [测试](tests/) · [校样工具](tools/)
 
 ## 开源许可
 
-本项目的构建脚本、试字页代码、测试和原创文档采用 [MIT 许可证](LICENSE)。
+构建脚本、试字页代码、测试和原创文档采用 [MIT 许可证](LICENSE)。Formicand 字体采用 **SIL Open Font License 1.1**。
 
-Formicand 字体采用 SIL Open Font License 1.1。再分发字体时请保留对应的[版权声明与许可文件](licenses/)，包括 Mono NF 的[图标来源与许可](licenses/NerdFonts-NOTICES.txt)。各字体的来源和修改记录见[来源与许可](docs/SOURCES.md)。
+再分发字体时，请保留对应的[版权声明与许可文件](licenses/)，包括 Mono NF 的[图标来源与许可](licenses/NerdFonts-NOTICES.txt)。各字体的上游版本与修改记录见[来源与许可](docs/SOURCES.md)。

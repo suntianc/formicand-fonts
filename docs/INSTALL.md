@@ -1,5 +1,15 @@
 # 试字与安装
 
+## 安装桌面字体
+
+从 [GitHub Releases](https://github.com/suntianc/formicand-fonts/releases/latest) 下载所需地区的 ZIP 并解压。三个系统共用同一份包。打开 `desktop/` 下的[地区目录](#选择字体文件)，只需安装所选字体的 `.ttf` 文件。`web/` 里的 WOFF2 供网页使用。
+
+- **macOS**　双击 TTF，在字体册中安装。已装同名试字版时，先核对旧版，避免重复字体。
+- **Windows**　选中需要的 TTF，右键选择「安装」。
+- **Linux**　使用 Fontconfig 时，将 TTF 复制到 `~/.local/share/fonts/`，目录不存在时先创建，再运行 `fc-cache -f`。可用 `fc-list | grep Formicand` 查看已识别的字体。
+
+重新打开使用字体的软件，在字体菜单中选择对应名称。要移除字体，请使用 macOS 字体册、Windows「设置 → 个性化 → 字体」，或在 Linux 下移除自己复制的 TTF 后重新运行 `fc-cache -f`。试字页仍能离线使用。
+
 ## 不安装即可比较
 
 地区压缩包只含对应地区的 TTF 和配套文档。要打开试字页，请使用单文件样张或解压完整包。完整包中打开 `index.html`，保留旁边的 `web/`。单文件 `Formicand-Fonts.html` 也可独立复制到另一台电脑。轻量单文件 `Formicand-Fonts-Lite.html` 内置简繁常用字和演示文本用到的字形，自由输入区发现包外字符时会提醒。三种样张都不访问网络，也不会保存或上传试字内容。
@@ -12,7 +22,7 @@
 
 ## 给终端选择字体
 
-1. 从 `dist/packages/` 解压文件名以 `-MonoNF-SC.zip` 结尾的包。在 `desktop/SC/` 里安装 `FormicandMonoNFSC-Regular.ttf` 和 `FormicandMonoNFSC-SemiBold.ttf`。其他地区可用对应后缀。
+1. 解压文件名以 `-MonoNF-SC.zip` 结尾的包。在 `desktop/SC/` 里安装 `FormicandMonoNFSC-Regular.ttf` 和 `FormicandMonoNFSC-SemiBold.ttf`。其他地区可用对应后缀。
 2. 在终端使用的配置文件中选择 **Formicand Mono NF SC**。macOS「终端」可在「设置 → 描述文件 → 文本 → 字体」中选。若有独立的非 ASCII 字体，也选同一字体。打开使用该配置的新窗口。
 3. 使用 Powerlevel10k 时，已选 `nerdfont-v3` 可保留原配置。运行下方 Zsh 命令，第一行应能看到分支图标、两个实心分隔符、文件夹和 Git 图标。第二行可检查代码连字。
 
@@ -38,11 +48,8 @@ print -r -- '->  =>  !=  ===  !==  <=  >=  中文'
 | KR · 韩文 | Formicand Sans KR | Formicand Text KR | Formicand Mono KR |
 | Latin · 西文 | Formicand Sans | Formicand Text | Formicand Mono |
 
-- Windows 上选中需要的 TTF 文件，在右键菜单点击「安装」。重新打开使用字体的软件，在字号旁的字体菜单里选择对应名称。
-- macOS 上双击需要的 TTF，在字体册里预览和安装。已装同名试字版时，先在字体册核对旧版，避免重复字体。
 - `Regular` 为 400，`SemiBold` 为 600。使用旧版字体菜单的软件可能将 SemiBold 单列为一个家族。代码和终端字体可先试 14–16 px 或相应的点数。
 - 安装只会让这些字体出现在本机的字体菜单中。Formicand 应用目前仍按自身样式选择字体。
-- 如需移除，在 Windows「设置 → 个性化 → 字体」或 macOS 字体册按上述完整名称移除对应字重即可。样张仍能离线运行。
 
 ## 试字范围
 

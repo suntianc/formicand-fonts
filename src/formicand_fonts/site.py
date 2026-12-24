@@ -130,7 +130,7 @@ def specimen(target, *, standalone=True):
     def load(name):
         return (SPECIMEN / name).read_text(encoding="utf8")
 
-    license_set = {}
+    license_set = {(ROOT / "LICENSE").read_text(encoding="utf8"): ["Formicand Fonts · 试字页代码"]}
     for f in sorted((ROOT / "licenses").glob("*-OFL.txt")):
         license_set.setdefault(f.read_text(encoding="utf8"), []).append(f.name[:-8])
     notices = (ROOT / "licenses" / "NerdFonts-NOTICES.txt").read_text(encoding="utf8")

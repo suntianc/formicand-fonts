@@ -5,11 +5,12 @@
 <p align="center">为中西文混排设计的屏幕字体</p>
 
 <p align="center">
+  <a href="https://github.com/suntianc/formicand-fonts/releases/tag/v0.1.3"><strong>下载</strong></a> ·
   <a href="#开始试字">试字</a> ·
   <a href="#安装字体">安装</a> ·
   <a href="#从源文件构建">构建</a> ·
-  <a href="docs/DESIGN.md">字形设计</a> ·
-  <a href="docs/VALIDATION.md">验证记录</a>
+  <a href="docs/DESIGN.md">设计</a> ·
+  <a href="docs/VALIDATION.md">验证</a>
 </p>
 
 ## 选择字体
@@ -24,23 +25,26 @@
 
 ## 开始试字
 
-当前为 **0.1.3 本地试字版**。首次克隆请先[构建字体](#从源文件构建)，再打开 `dist/index.html`。已有完整包时，解压后打开 `index.html`，保留旁边的 `web/` 目录。试字页可离线使用，无需安装字体。
+下载[轻量试字页](https://github.com/suntianc/formicand-fonts/releases/download/v0.1.3/Formicand-Fonts-Lite.html)，用浏览器打开即可离线试字，无需安装字体。需要生僻字或完整地区扩展时，选[完整试字页](https://github.com/suntianc/formicand-fonts/releases/download/v0.1.3/Formicand-Fonts.html)。
 
 ![Mono 常规的 0Oo、Mono 半粗的 1lI 和 Text 常规的带圈数字 ①⑳㊿](docs/assets/glyphs.svg)
 
 - **辨认字符**　在「字体样张」里选 Mono，输入 `0Oo 1lI`。数字 0 中间有点，数字 1 有底脚。点选单字可查看轮廓和控制点。
 - **对比正文**　在「对话排版」里切到深色，勾选「与原版并排」，比较中英混排和加粗效果。
 - **试连字**　在「终端」里选 Mono Code 或 Mono NF，粘贴 `a => b`，切换「编程连字」。`=>` 连成双线箭头后仍占两格，复制出来仍是 `=>`。
-- **离线分享**　从 `dist/` 单独复制 `Formicand-Fonts-Lite.html` 即可在另一台电脑试字。需要生僻字或完整地区扩展时，改用 `Formicand-Fonts.html`。
 
 ## 安装字体
 
-五款字体都有 **Regular 400** 和 **SemiBold 600** 两种字重。按[地区和语言](docs/INSTALL.md#选择字体文件)选择简中、台繁、港繁、日文、韩文或西文版。
+macOS、Windows 和 Linux 共用同一份 ZIP。解压后，在 `desktop/` 下选择[对应地区](docs/INSTALL.md#选择字体文件)，只安装需要的 `.ttf` 文件。每款字体都有 **Regular 400** 和 **SemiBold 600** 两个字重。
+
+[简中全套](https://github.com/suntianc/formicand-fonts/releases/download/v0.1.3/Formicand-Fonts-0.1.3-SC.zip) · [简中 Mono NF](https://github.com/suntianc/formicand-fonts/releases/download/v0.1.3/Formicand-Fonts-0.1.3-MonoNF-SC.zip) · [简中 Mono Code](https://github.com/suntianc/formicand-fonts/releases/download/v0.1.3/Formicand-Fonts-0.1.3-MonoCode-SC.zip)
+
+其他地区的字体和完整离线包见 [v0.1.3 下载页](https://github.com/suntianc/formicand-fonts/releases/tag/v0.1.3)。
 
 ### 在终端里使用简中版 Mono NF
 
-1. 在 `dist/desktop/SC/` 中选中 `FormicandMonoNFSC-Regular.ttf` 和 `FormicandMonoNFSC-SemiBold.ttf`。
-2. macOS 双击后在字体册中安装，Windows 右键选择「安装」。
+1. 解压简中 Mono NF 包，在 `desktop/SC/` 中选中 `FormicandMonoNFSC-Regular.ttf` 和 `FormicandMonoNFSC-SemiBold.ttf`。
+2. macOS 双击后在字体册中安装，Windows 右键选择「安装」。Linux 将文件复制到 `~/.local/share/fonts/`，运行 `fc-cache -f`。
 3. 在终端设置中选择 **Formicand Mono NF SC**。如果有单独的非 ASCII 字体设置，也选同一款。打开新窗口查看效果。
 
 图标显示为方框时，先核对当前窗口的字体。连字需要终端支持并启用 [OpenType `calt`](docs/DESIGN.md#编程连字与终端图标)。

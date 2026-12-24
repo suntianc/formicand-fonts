@@ -64,6 +64,7 @@ def main():
     PACKAGES.mkdir(parents=True, exist_ok=True)
     desktop, web = inputs()
     notices = [
+        ROOT / "LICENSE",
         ROOT / "docs" / "INSTALL.md",
         ROOT / "docs" / "PRIORITIES.md",
         ROOT / "docs" / "SOURCES.md",
